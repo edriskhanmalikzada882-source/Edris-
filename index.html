@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14243a">
+<title>EDRIS PERSONAL FINANCE PRO</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#17283d;--muted:#738096;--navy:#14243a;--navy2:#203b59;--gold:#c5a45c;--line:#e4e9ef;--green:#16845b;--red:#c34d52;--shadow:0 8px 26px #162b4510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101e31,#244568);color:white;padding:22px max(16px,calc((100% - 1150px)/2));border-bottom:3px solid var(--gold)}
+.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.sub{color:#d9e1eb;font-size:12px;margin-top:7px}
+.wrap{max-width:1150px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+button,.tab{border:0;border-radius:11px;padding:11px 14px;background:var(--navy2);color:white;font:inherit;cursor:pointer;white-space:nowrap}
+.tab{background:white;color:var(--ink);border:1px solid var(--line)}.tab.active{background:var(--navy);color:white;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:9px}.gold{color:#9b782e}.green{color:var(--green)}.red{color:var(--red)}
+.panel{margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{flex:1;min-width:145px;margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dce3eb;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-height:42px}
+textarea{min-height:75px}button.primary{background:var(--gold);color:#182638;font-weight:700}button.secondary{background:#e9eef4;color:#203b59}button.danger{background:#fff0f0;color:#a52e38;border:1px solid #f2d0d0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;background:#f8fafc}
+.tablewrap{overflow:auto} .hidden{display:none!important}.hint{font-size:12px;color:var(--muted);line-height:1.8}
+.pill{display:inline-block;border-radius:30px;padding:4px 8px;background:#edf2f7;font-size:11px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:11px}
+.calc{max-width:360px}.calcdisplay{font-size:25px;text-align:left;direction:ltr;background:#f5f7fa;padding:14px;border-radius:10px;margin-bottom:9px;min-height:55px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.keys button{font-size:17px;padding:14px 5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:12px}.metric strong{font-size:18px}.brand{font-size:17px}}
+@media print{header,.tabs,button,.no-print{display:none!important}body{background:white}.panel,.card{box-shadow:none;border:1px solid #bbb}.wrap{max-width:none}}
+</style></head>
+<body>
+<header><div class="brand">EDRIS PERSONAL FINANCE PRO</div><div class="sub">سیستم آفلاین مدیریت معاش، مصارف، قرض و پس‌انداز</div></header>
+<div class="wrap">
+<nav class="tabs" id="tabs">
+<button class="tab active" data-page="home">داشبورد</button><button class="tab" data-page="salary">معاش و درآمد</button><button class="tab" data-page="expense">مصارف و خرید</button><button class="tab" data-page="debt">مدیریت قرض</button><button class="tab" data-page="saving">پس‌انداز</button><button class="tab" data-page="report">گزارش‌ها</button><button class="tab" data-page="calc">ماشین‌حساب</button><button class="tab" data-page="settings">تنظیمات</button>
+</nav>
+<section id="home" class="page">
+<div class="grid">
+<div class="card metric"><small>معاش و درآمد این ماه</small><strong id="mIncome" class="green">۰</strong></div>
+<div class="card metric"><small>مصارف این ماه</small><strong id="mExpense" class="red">۰</strong></div>
+<div class="card metric"><small>باقی‌مانده این ماه</small><strong id="mBalance" class="gold">۰</strong></div>
+<div class="card metric"><small>پس‌انداز ثبت‌شده</small><strong id="mSaving">۰</strong></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>خلاصه وضعیت قرض‌ها</h2><div class="grid">
+<div><small>قرضی که گرفته‌ام و باقی است</small><strong id="debtOwed" class="red">۰</strong></div>
+<div><small>قرضی که داده‌ام و باقی است</small><strong id="debtGiven" class="green">۰</strong></div>
+</div><p class="hint">تمام ارقام بر اساس واحد پول انتخاب‌شده نمایش داده می‌شود. برای حساب جداگانه دالر و افغانی، هنگام ثبت هر مورد واحد پول آن را انتخاب کنید.</p></div>
+<div class="panel"><h2>آخرین فعالیت‌ها</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>شرح</th><th>مبلغ</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</section>
+<section id="salary" class="page hidden"><div class="panel"><h2>ثبت معاش یا درآمد</h2><div class="row">
+<div class="field"><label>نوع درآمد</label><select id="incType"><option>معاش ماهانه</option><option>درآمد اضافی</option><option>هدیه</option><option>سایر</option></select></div>
+<div class="field"><label>مبلغ</label><input id="incAmount" type="number" min="0" step="0.01" placeholder="مبلغ"></div>
+<div class="field"><label>واحد پول</label><select id="incCur"><option>افغانی</option><option>دالر</option></select></div>
+<div class="field"><label>تاریخ</label><input id="incDate" type="date"></div></div><div class="field"><label>توضیحات</label><input id="incNote" placeholder="مثلاً معاش ماه قوس"></div><button class="primary" onclick="addIncome()">ثبت درآمد</button></div>
+<div class="panel"><h2>تاریخچه درآمدها</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>توضیحات</th><th>مبلغ</th><th></th></tr></thead><tbody id="incomeRows"></tbody></table></div></div></section>
+<section id="expense" class="page hidden"><div class="panel"><h2>ثبت مصرف یا خرید</h2><div class="row">
+<div class="field"><label>دسته‌بندی</label><select id="expCat"><option>خوراک</option><option>کرایه خانه</option><option>برق و آب</option><option>تیل و ترانسپورت</option><option>لباس</option><option>صحت و دوا</option><option>تعلیم</option><option>خانواده</option><option>موبایل و انترنت</option><option>سایر</option></select></div>
+<div class="field"><label>مبلغ</label><input id="expAmount" type="number" min="0" step="0.01" placeholder="مبلغ"></div>
+<div class="field"><label>واحد پول</label><select id="expCur"><option>افغانی</option><option>دالر</option></select></div>
+<div class="field"><label>تاریخ</label><input id="expDate" type="date"></div></div><div class="field"><label>توضیحات / نام خرید</label><input id="expNote" placeholder="شرح مصرف"></div><button class="primary" onclick="addExpense()">ثبت مصرف</button></div>
+<div class="panel"><h2>تاریخچه مصارف</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>دسته</th><th>شرح</th><th>مبلغ</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
+<section id="debt" class="page hidden"><div class="panel"><h2>ثبت قرض جدید</h2><div class="row">
+<div class="field"><label>نوع قرض</label><select id="debtType"><option value="گرفته‌ام">قرض گرفته‌ام</option><option value="داده‌ام">قرض داده‌ام</option></select></div>
+<div class="field"><label>نام شخص</label><input id="debtPerson" placeholder="نام شخص"></div>
+<div class="field"><label>مبلغ اصلی قرض</label><input id="debtAmount" type="number" min="0" step="0.01"></div>
+<div class="field"><label>واحد پول</label><select id="debtCur"><option>افغانی</option><option>دالر</option></select></div>
+<div class="field"><label>تاریخ قرض</label><input id="debtDate" type="date"></div></div><div class="field"><label>توضیحات</label><input id="debtNote" placeholder="شرح یا توافق"></div><button class="primary" onclick="addDebt()">ثبت قرض</button></div>
+<div class="panel"><h2>قرض‌ها و پرداخت‌های مرحله‌ای</h2><p class="hint">برای هر قرض، دکمه «ثبت پرداخت» را بزنید؛ هر پرداخت جداگانه در تاریخچه نگهداری و باقی‌مانده خودکار محاسبه می‌شود.</p><div class="tablewrap"><table><thead><tr><th>نوع</th><th>شخص</th><th>اصل قرض</th><th>پرداخت‌شده</th><th>باقی‌مانده</th><th>عملیات</th></tr></thead><tbody id="debtRows"></tbody></table></div></div></section>
+<section id="saving" class="page hidden"><div class="panel"><h2>ثبت پس‌انداز</h2><div class="row"><div class="field"><label>مبلغ</label><input id="savAmount" type="number" min="0" step="0.01"></div><div class="field"><label>واحد پول</label><select id="savCur"><option>افغانی</option><option>دالر</option></select></div><div class="field"><label>تاریخ</label><input id="savDate" type="date"></div></div><div class="field"><label>هدف یا توضیحات</label><input id="savNote" placeholder="مثلاً پس‌انداز ماهانه"></div><button class="primary" onclick="addSaving()">ثبت پس‌انداز</button></div><div class="panel"><h2>تاریخچه پس‌انداز</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>شرح</th><th>مبلغ</th><th></th></tr></thead><tbody id="savingRows"></tbody></table></div></div></section>
+<section id="report" class="page hidden"><div class="panel"><h2>گزارش مالی</h2><div class="row"><div class="field"><label>ماه گزارش</label><input id="reportMonth" type="month"></div><div class="field"><label>واحد پول</label><select id="reportCur"><option>افغانی</option><option>دالر</option></select></div><div class="field" style="align-self:end"><button class="primary" onclick="renderReport()">نمایش گزارش</button></div></div><div class="grid"><div><small>درآمد</small><strong id="rIncome" class="green">۰</strong></div><div><small>مصارف</small><strong id="rExpense" class="red">۰</strong></div><div><small>پس‌انداز ثبت‌شده</small><strong id="rSaving">۰</strong></div><div><small>مانده درآمد منهای مصارف</small><strong id="rBalance" class="gold">۰</strong></div></div><h3>مصارف بر اساس دسته</h3><div class="tablewrap"><table><thead><tr><th>دسته</th><th>مجموع</th></tr></thead><tbody id="categoryRows"></tbody></table></div><div class="actions no-print" style="margin-top:14px"><button onclick="window.print()">چاپ گزارش</button><button class="secondary" onclick="exportCSV()">دانلود گزارش CSV</button></div></div></section>
+<section id="calc" class="page hidden"><div class="panel calc"><h2>ماشین‌حساب</h2><div id="calcDisplay" class="calcdisplay">۰</div><div class="keys" id="calcKeys"></div></div></section>
+<section id="settings" class="page hidden"><div class="panel"><h2>تنظیمات سیستم</h2><div class="row"><div class="field"><label>واحد پول پیش‌فرض</label><select id="defaultCur"><option>افغانی</option><option>دالر</option></select></div><div class="field"><label>صدای سیستم</label><select id="soundGlobal"><option value="on">فعال</option><option value="off">غیرفعال</option></select></div></div><h3>صدای جداگانه هر بخش</h3><p class="hint">می‌توانی صدای هر عملیات را جداگانه فعال یا غیرفعال کنی.</p><div id="soundOptions"></div></div>
+<div class="panel"><h2>پشتیبان‌گیری و بازیابی</h2><p class="hint">اطلاعات فقط در همین دستگاه ذخیره می‌شود. فایل پشتیبان را در جای امن نگهداری کن و برای انتقال به دستگاه دیگر بازیابی کن.</p><div class="actions"><button class="primary" onclick="backup()">دانلود نسخه پشتیبان</button><label class="tab" style="display:inline-block">بازیابی نسخه پشتیبان<input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"></label></div></div>
+<div class="panel"><h2>امنیت</h2><div class="field"><label>رمز ورود جدید (اختیاری)</label><input type="password" id="newPin" inputmode="numeric" placeholder="حداقل ۴ رقم"></div><button class="primary" onclick="setPin()">ذخیره رمز</button><button class="danger" onclick="clearAll()" style="margin-right:7px">پاک‌کردن تمام اطلاعات</button></div></section>
+<footer>EDRIS PERSONAL FINANCE PRO · نسخه آفلاین · اطلاعات روی همین دستگاه ذخیره می‌شود</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10), month=today.slice(0,7);
+['incDate','expDate','debtDate','savDate'].forEach(id=>$(id).value=today);
+$('reportMonth').value=month;
+let db=JSON.parse(localStorage.getItem('edrisFinanceDB')||'{"income":[],"expenses":[],"debts":[],"savings":[],"settings":{"sounds":{},"globalSound":"on","currency":"افغانی"}}');
+function save(){localStorage.setItem('edrisFinanceDB',JSON.stringify(db));renderAll()}
+function num(x){return Number(x||0)}
+function fmt(n,cur){return new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n)+' '+(cur==='دالر'?'$':'افغانی')}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function sound(key){if(db.settings.globalSound==='off'||db.settings.sounds[key]===false)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();let f={income:660,expense:420,debt:520,payment:780,saving:740,delete:260}[key]||550;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.18);setTimeout(()=>c.close(),300)}catch(e){}}
+function addIncome(){let a=num($('incAmount').value);if(a<=0)return alert('مبلغ را درست وارد کنید');db.income.push({id:id(),type:$('incType').value,amount:a,cur:$('incCur').value,date:$('incDate').value,note:$('incNote').value});$('incAmount').value='';$('incNote').value='';sound('income');save()}
+function addExpense(){let a=num($('expAmount').value);if(a<=0)return alert('مبلغ را درست وارد کنید');db.expenses.push({id:id(),cat:$('expCat').value,amount:a,cur:$('expCur').value,date:$('expDate').value,note:$('expNote').value});$('expAmount').value='';$('expNote').value='';sound('expense');save()}
+function addDebt(){let a=num($('debtAmount').value);if(a<=0||!$('debtPerson').value.trim())return alert('نام شخص و مبلغ را وارد کنید');db.debts.push({id:id(),type:$('debtType').value,person:$('debtPerson').value,amount:a,paid:0,cur:$('debtCur').value,date:$('debtDate').value,note:$('debtNote').value,payments:[]});$('debtAmount').value='';$('debtPerson').value='';$('debtNote').value='';sound('debt');save()}
+function payDebt(key){let d=db.debts.find(x=>x.id===key);if(!d)return;let left=d.amount-d.paid;if(left<=0)return alert('این قرض کاملاً تصفیه شده است');let v=prompt('مبلغ پرداخت‌شده را وارد کنید. باقی‌مانده: '+fmt(left,d.cur));if(v===null)return;let a=num(v);if(a<=0||a>left)return alert('مبلغ پرداخت معتبر نیست یا از باقی‌مانده بیشتر است');let date=prompt('تاریخ پرداخت (YYYY-MM-DD)',today)||today;d.paid+=a;d.payments.push({amount:a,date});sound('payment');save()}
+function addSaving(){let a=num($('savAmount').value);if(a<=0)return alert('مبلغ را درست وارد کنید');db.savings.push({id:id(),amount:a,cur:$('savCur').value,date:$('savDate').value,note:$('savNote').value});$('savAmount').value='';$('savNote').value='';sound('saving');save()}
+function del(arr,key){if(!confirm('آیا از حذف این مورد مطمئن هستید؟'))return;db[arr]=db[arr].filter(x=>x.id!==key);sound('delete');save()}
+function rows(id,arr,kind){$(id).innerHTML=arr.slice().reverse().map(x=>`<tr><td>${x.date||''}</td><td>${x.type||x.cat||'پس‌انداز'}</td><td>${esc(x.note||'')}</td><td>${fmt(x.amount,x.cur)}</td><td><button class="danger" onclick="del('${kind}','${x.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">هنوز موردی ثبت نشده است.</td></tr>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDebts(){$('debtRows').innerHTML=db.debts.slice().reverse().map(d=>`<tr><td>${d.type}</td><td>${esc(d.person)}</td><td>${fmt(d.amount,d.cur)}</td><td>${fmt(d.paid,d.cur)}</td><td>${fmt(d.amount-d.paid,d.cur)}</td><td><div class="actions"><button onclick="payDebt('${d.id}')">ثبت پرداخت</button><button class="secondary" onclick="showPayments('${d.id}')">تاریخچه</button><button class="danger" onclick="del('debts','${d.id}')">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="6">قرضی ثبت نشده است.</td></tr>'}
+function showPayments(key){let d=db.debts.find(x=>x.id===key);alert('تاریخچه پرداخت‌های '+d.person+'\\n'+(d.payments||[]).map(p=>p.date+' — '+fmt(p.amount,d.cur)).join('\\n')||'پرداختی ثبت نشده است')}
+function total(arr,cur,filter=()=>true){return arr.filter(x=>x.cur===cur&&filter(x)).reduce((s,x)=>s+num(x.amount),0)}
+function renderAll(){rows('incomeRows',db.income,'income');rows('expenseRows',db.expenses,'expenses');rows('savingRows',db.savings,'savings');renderDebts();let cur=db.settings.currency||'افغانی';let inc=total(db.income,cur,x=>x.date?.startsWith(month)),exp=total(db.expenses,cur,x=>x.date?.startsWith(month)),sav=total(db.savings,cur,x=>x.date?.startsWith(month));$('mIncome').textContent=fmt(inc,cur);$('mExpense').textContent=fmt(exp,cur);$('mBalance').textContent=fmt(inc-exp,cur);$('mSaving').textContent=fmt(sav,cur);$('debtOwed').textContent=fmt(db.debts.filter(x=>x.type==='گرفته‌ام'&&x.cur===cur).reduce((s,x)=>s+x.amount-x.paid,0),cur);$('debtGiven').textContent=fmt(db.debts.filter(x=>x.type==='داده‌ام'&&x.cur===cur).reduce((s,x)=>s+x.amount-x.paid,0),cur);let acts=[...db.income.map(x=>({...x,k:'درآمد'})),...db.expenses.map(x=>({...x,k:'مصرف'})),...db.savings.map(x=>({...x,k:'پس‌انداز'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);$('recent').innerHTML=acts.map(x=>`<tr><td>${x.date}</td><td>${x.k}</td><td>${esc(x.note||x.cat||x.type||'')}</td><td>${fmt(x.amount,x.cur)}</td></tr>`).join('')||'<tr><td colspan="4">فعالیتی ثبت نشده است.</td></tr>';renderReport()}
+function renderReport(){let m=$('reportMonth').value||month,c=$('reportCur').value;let i=total(db.income,c,x=>x.date?.startsWith(m)),e=total(db.expenses,c,x=>x.date?.startsWith(m)),s=total(db.savings,c,x=>x.date?.startsWith(m));$('rIncome').textContent=fmt(i,c);$('rExpense').textContent=fmt(e,c);$('rSaving').textContent=fmt(s,c);$('rBalance').textContent=fmt(i-e,c);let cats={};db.expenses.filter(x=>x.cur===c&&x.date?.startsWith(m)).forEach(x=>cats[x.cat]=(cats[x.cat]||0)+x.amount);$('categoryRows').innerHTML=Object.entries(cats).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v,c)}</td></tr>`).join('')||'<tr><td colspan="2">برای این ماه مصرفی ثبت نشده است.</td></tr>'}
+function exportCSV(){let m=$('reportMonth').value,c=$('reportCur').value;let list=[['تاریخ','نوع','شرح','مبلغ','واحد']];db.income.filter(x=>x.cur===c&&x.date?.startsWith(m)).forEach(x=>list.push([x.date,'درآمد',x.note,x.amount,c]));db.expenses.filter(x=>x.cur===c&&x.date?.startsWith(m)).forEach(x=>list.push([x.date,'مصرف',x.cat+' '+x.note,x.amount,c]));db.savings.filter(x=>x.cur===c&&x.date?.startsWith(m)).forEach(x=>list.push([x.date,'پس‌انداز',x.note,x.amount,c]));let csv='\\ufeff'+list.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n');download(csv,'edris-report-'+m+'.csv','text/csv;charset=utf-8')}
+function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function backup(){download(JSON.stringify(db,null,2),'edris-finance-backup.json','application/json')}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.income||!d.expenses||!d.debts)throw 0;if(confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟')){db=d;save();alert('بازیابی انجام شد')}}catch(_){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f)}
+function setPin(){let p=$('newPin').value;if(p.length<4)return alert('رمز باید حداقل ۴ رقم باشد');localStorage.setItem('edrisFinancePin',p);$('newPin').value='';alert('رمز ذخیره شد؛ هنگام بازکردن بعدی درخواست می‌شود')}
+function clearAll(){if(confirm('تمام اطلاعات این دستگاه حذف شود؟')){localStorage.removeItem('edrisFinanceDB');db={income:[],expenses:[],debts:[],savings:[],settings:{sounds:{},globalSound:'on',currency:'افغانی'}};save()}}
+function setupSounds(){let items=[['income','ثبت معاش و درآمد'],['expense','ثبت مصرف و خرید'],['debt','ثبت قرض'],['payment','پرداخت قسط قرض'],['saving','ثبت پس‌انداز'],['delete','حذف اطلاعات']];$('soundOptions').innerHTML=items.map(([k,t])=>`<div class="row" style="align-items:center;margin:10px 0"><div style="flex:1">${t}</div><select onchange="db.settings.sounds['${k}']=this.value==='on';save()" style="max-width:150px"><option value="on" ${db.settings.sounds[k]!==false?'selected':''}>صدای فعال</option><option value="off" ${db.settings.sounds[k]===false?'selected':''}>بی‌صدا</option></select><button class="secondary" onclick="sound('${k}')">آزمایش صدا</button></div>`).join('');$('defaultCur').value=db.settings.currency||'افغانی';$('soundGlobal').value=db.settings.globalSound||'on'}
+$('defaultCur').onchange=e=>{db.settings.currency=e.target.value;save()};$('soundGlobal').onchange=e=>{db.settings.globalSound=e.target.value;save()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');if(b.dataset.page==='settings')setupSounds();if(b.dataset.page==='report')renderReport()});
+let expr='';const keys=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','⌫','+','C','=','%','00'];$('calcKeys').innerHTML=keys.map(k=>`<button class="${k==='='?'primary':''}" onclick="calc('${k}')">${k}</button>`).join('');
+function calc(k){let d=$('calcDisplay');if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){try{let z=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[0-9+*/().% -]+$/.test(z))throw 0;expr=String(Function('"use strict";return ('+z+')')())}catch(e){expr='خطا'}}else expr+=k;d.textContent=expr||'۰'}
+renderAll();
+let pin=localStorage.getItem('edrisFinancePin');if(pin){let p=prompt('رمز ورود سیستم را وارد کنید');if(p!==pin){document.body.innerHTML='<div style="padding:40px;text-align:center;font-family:Tahoma">رمز نادرست است. صفحه را ببندید و دوباره باز کنید.</div>'}}
+</script></body></html>
